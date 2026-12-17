@@ -1,0 +1,14 @@
+services:
+  rimation:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATA_DIR: /data
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      START_CREDITS: ${START_CREDITS:-30}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    volumes:
+      - rimation_data:/data
+    restart: unless-stopped
+volumes:
+  rimation_data:

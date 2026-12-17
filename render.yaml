@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: rimation-ai-studio
+    runtime: docker
+    plan: starter
+    envVars:
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: START_CREDITS
+        value: "30"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: rimation-data
+      mountPath: /data
+      sizeGB: 1
